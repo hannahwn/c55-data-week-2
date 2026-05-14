@@ -14,31 +14,20 @@ bodies, not just in prose.
 
 
 def remove_invalid(rows: list[dict]) -> list[dict]:
-    """Remove rows with empty product_name OR negative price.
-
-    Empty here means missing, "", or whitespace-only.
-    """
-    # TODO: implement. Return a new list, do not mutate `rows`.
-  
+    """Remove rows with empty product_name OR negative price."""
     return [
-        row for row in rows
+        {**row}  
+        for row in rows
         if row.get("product_name", "").strip()
         and float(row.get("price", 0)) >= 0
     ]
 
+
 def clean_fields(rows: list[dict]) -> list[dict]:
-    """Clean string fields:
-
-    - product_name: strip + title-case
-    - customer_email: strip + lowercase
-    - category: default to "Unknown" if missing or empty
-
-    Return a new list. Do not mutate the input rows.
-    """
-    # TODO: implement.
+    """Clean string fields."""
     return [
         {
-            **row,  # ✅ spread pattern - copies all existing fields
+            **row,
             "product_name": row.get("product_name", "").strip().title(),
             "customer_email": row.get("customer_email", "").strip().lower(),
             "category": row.get("category", "").strip() or "Unknown",
@@ -48,25 +37,21 @@ def clean_fields(rows: list[dict]) -> list[dict]:
 
 
 def calculate_revenue(rows: list[dict], vat_rate: float = 0.21) -> list[dict]:
-    """Add 'revenue' (price * quantity) and 'vat' (revenue * vat_rate) fields.
-
-    Round both to 2 decimal places. Coerce price/quantity from string if needed.
-    """
-    # TODO: implement.
+    """Add revenue and vat fields."""
     return [
         {
-            **row,  
+            **row,
             "revenue": round(float(row.get("price", 0)) * int(row.get("quantity", 0)), 2),
             "vat": round(float(row.get("price", 0)) * int(row.get("quantity", 0)) * vat_rate, 2),
         }
         for row in rows
     ]
-   
+
 
 def filter_zero_quantity(rows: list[dict]) -> list[dict]:
     """Remove rows where quantity is 0."""
-    # TODO: implement.
     return [
-        row for row in rows
+        {**row}  
+        for row in rows
         if int(row.get("quantity", 0)) != 0
     ]
